@@ -295,3 +295,114 @@ html[lang="en"] .lbl-nonguar{transform:translate(-70px,-31px)}
   .menu-btn{padding:6px 8px}
 }
 .cl .v{white-space:nowrap}
+
+/* contact WhatsApp becomes a button, number not shown */
+.contact-list .cl.wa{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:auto;
+  margin:8px 0 14px;
+  padding:12px 22px;
+  border:2px solid var(--ink);
+  border-bottom:2px solid var(--ink);
+  border-top:2px solid var(--ink);
+  background:var(--yellow);
+  box-shadow:3px 3px 0 var(--ink);
+  font-weight:800;
+  font-size:18px;
+}
+.contact-list .cl.wa .ci{
+  width:28px;
+  height:28px;
+  border:0;
+  background:transparent;
+}
+.contact-list .cl.wa .wa-btn-label{font-weight:800}
+
+/* contact Instagram becomes a matching button */
+.contact-list .cl.ig{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:auto;
+  margin:0 0 8px;
+  padding:12px 22px;
+  border:2px solid var(--ink);
+  background:#fff;
+  box-shadow:3px 3px 0 var(--pink);
+  font-weight:800;
+  font-size:18px;
+  color:var(--ink);
+}
+.contact-list .cl.ig .ci{
+  width:28px;
+  height:28px;
+  border:0;
+  background:transparent;
+}
+.contact-list{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+.contact-list .cl.wa,.contact-list .cl.ig{
+  display:flex;
+  width:100%;
+  margin:0;
+  position:relative;
+  overflow:hidden;
+}
+
+/* gentle attention motion */
+@keyframes fm-btn-nudge{
+  0%, 72%, 100%{transform:translateY(0)}
+  78%{transform:translateY(-4px)}
+  84%{transform:translateY(0)}
+  90%{transform:translateY(-2px)}
+  96%{transform:translateY(0)}
+}
+@keyframes fm-btn-shine{
+  0%, 68%{transform:translateX(-140%) skewX(-18deg)}
+  86%, 100%{transform:translateX(220%) skewX(-18deg)}
+}
+.contact-list .cl.wa,
+.contact-list .cl.ig{
+  animation:fm-btn-nudge 3.2s ease-in-out infinite;
+}
+.contact-list .cl.ig{animation-delay:.45s}
+.contact-list .cl.wa::after,
+.contact-list .cl.ig::after{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:0;
+  width:42%;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent);
+  transform:translateX(-140%) skewX(-18deg);
+  animation:fm-btn-shine 3.2s ease-in-out infinite;
+  pointer-events:none;
+}
+.contact-list .cl.ig::after{animation-delay:.45s}
+.contact-list .cl.wa:hover,
+.contact-list .cl.ig:hover{animation-play-state:paused;transform:translateY(-2px)}
+
+@media (prefers-reduced-motion: reduce){
+  .contact-list .cl.wa,
+  .contact-list .cl.ig,
+  .contact-list .cl.wa::after,
+  .contact-list .cl.ig::after{animation:none}
+}
+
+/* Instagram contact button uses the brand pink */
+.contact-list .cl.ig{
+  background:var(--pink);
+  color:var(--ink);
+}
+.contact-list .cl.ig:hover{background:#E68498}
+
+/* User chose light yellow for the Instagram contact button */
+.contact-list .cl.ig{
+  background:var(--yellow-soft);
+  color:var(--ink);
+}
+.contact-list .cl.ig:hover{background:#F6D27A}
