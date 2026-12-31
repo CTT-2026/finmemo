@@ -406,3 +406,7 @@ html[lang="en"] .lbl-nonguar{transform:translate(-70px,-31px)}
   color:var(--ink);
 }
 .contact-list .cl.ig:hover{background:#F6D27A}
+
+@media (min-width:901px){
+  .foot .links{margin-left:auto;justify-content:flex-end}
+}
